@@ -4,21 +4,15 @@ var player_scene : PackedScene = load("uid://crojqk2bffl1l")
 var lobby_id : int = 0
 var invite_lobby_id: int = 0
 var peer : SteamMultiplayerPeer
-var player_node : CharacterBody3D
 
 var steam_setup : bool = false
 
 
 
 func _ready() -> void:
+	Steamworks.initialize_steam()
+	await get_tree().create_timer(0.1).timeout
 	steam_check()
-	
-	#add_player()
-	
-	#await get_tree().create_timer(0.1).timeout
-	#for player in get_tree().get_nodes_in_group("player"):
-		#if player.is_multiplayer_authority():
-		#	player_node = player
 
 func steam_check():
 	if Steamworks.steam_enabled == true:
@@ -97,8 +91,6 @@ func add_player(id: int = 1):
 	var player = player_scene.instantiate()
 	player.name = str(id)
 	call_deferred("add_child", player)
-	
-	#player_node = get_node(str(id))
 
 func remove_player(id: int):
 	if !self.has_node(str(id)):
