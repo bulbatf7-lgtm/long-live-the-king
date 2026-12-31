@@ -68,10 +68,17 @@ _data = {
 &"animation": SubResource("Animation_oivwf")
 }
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_oivwf"]
+properties/0/path = NodePath(".:rotation")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:position")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
 [node name="Sword" type="Area3D" unique_id=164096495]
 transform = Transform3D(1, 0, 0, 0, 0.9114033, 0.41151434, 0, -0.41151434, 0.9114033, 1.091, 1, -2.35)
 script = ExtResource("1_iuva7")
-damage = null
 metadata/_custom_type_script = "uid://imsijqftxkku"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1297891326]
@@ -83,5 +90,8 @@ transform = Transform3D(0.29999998, 0, 0, 0, 0.29999998, 0, 0, 0, 0.29999998, 0,
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2000691068]
 libraries/ = SubResource("AnimationLibrary_nisn2")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=789733196]
+replication_config = SubResource("SceneReplicationConfig_oivwf")
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
