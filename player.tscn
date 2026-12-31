@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://crojqk2bffl1l"]
 
 [ext_resource type="Script" uid="uid://duq5qtwomx6xo" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://btx47vrmrty21" path="res://voice.gd" id="2_onrkg"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4flbx"]
 
@@ -28,3 +29,6 @@ mesh = SubResource("CapsuleMesh_4flbx")
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=769457454]
 replication_config = SubResource("SceneReplicationConfig_4flbx")
 visibility_update_mode = 1
+
+[node name="Voice" type="Node3D" parent="." unique_id=1234055977]
+script = ExtResource("2_onrkg")
