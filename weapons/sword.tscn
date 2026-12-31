@@ -7,7 +7,7 @@
 size = Vector3(0.2, 3.265, 0.7)
 
 [sub_resource type="Animation" id="Animation_nisn2"]
-length = 0.001
+length = 0.36666667
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -18,7 +18,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-1.5707964, 0, 0)]
+"values": [Vector3(-0.424115, 0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -30,12 +30,12 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(1.091, 1, -2.35)]
 }
 
 [sub_resource type="Animation" id="Animation_oivwf"]
 resource_name = "animation"
-length = 0.6
+length = 0.7
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -44,10 +44,10 @@ tracks/0/path = NodePath(".:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.3),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, 1.5707964, -1.5707964)]
+"values": [Vector3(-0.424115, 0, 0), Vector3(0, 1.5707964, -1.5707964), Vector3(-0.424115, 3.1415927, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -56,10 +56,10 @@ tracks/1/path = NodePath(".:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.3),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector3(1, 1, -2.4), Vector3(-0.875, 1, -2.4)]
+"values": [Vector3(1.091, 1, -2.35), Vector3(-0.875, 1, -2.35), Vector3(-2.585, 1, -2.35)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_nisn2"]
@@ -69,7 +69,7 @@ _data = {
 }
 
 [node name="Sword" type="Area3D" unique_id=164096495]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 0.9114033, 0.41151434, 0, -0.41151434, 0.9114033, 1.091, 1, -2.35)
 script = ExtResource("1_iuva7")
 metadata/_custom_type_script = "uid://imsijqftxkku"
 
@@ -82,3 +82,5 @@ transform = Transform3D(0.29999998, 0, 0, 0, 0.29999998, 0, 0, 0, 0.29999998, 0,
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2000691068]
 libraries/ = SubResource("AnimationLibrary_nisn2")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
