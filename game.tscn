@@ -26,6 +26,15 @@ region = Rect2(5, 132, 150, 60)
 atlas = ExtResource("2_e2o6t")
 region = Rect2(10, 193, 146, 63)
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_eow3j"]
+
+[sub_resource type="Sky" id="Sky_7jktm"]
+sky_material = SubResource("ProceduralSkyMaterial_eow3j")
+
+[sub_resource type="Environment" id="Environment_fc0e3"]
+background_mode = 2
+sky = SubResource("Sky_7jktm")
+
 [node name="Game" type="Node3D" unique_id=772804647]
 script = ExtResource("1_80nbo")
 
@@ -120,6 +129,7 @@ offset_bottom = 44.0
 text = "Copy Code"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1155746088]
+environment = SubResource("Environment_fc0e3")
 
 [connection signal="timeout" from="SteamCheck" to="." method="_on_steam_check_timeout"]
 [connection signal="pressed" from="TitleScreen/VBoxContainer/host" to="." method="_on_host_pressed"]
