@@ -1,12 +1,16 @@
 extends Node3D
 
+var level : PackedScene = preload("res://levels/start.tscn")
 var player_scene : PackedScene = load("uid://crojqk2bffl1l")
 var lobby_id : int = 0
 var invite_lobby_id: int = 0
 var peer : SteamMultiplayerPeer
 
 var steam_setup : bool = false
-
+var player_count : int = 0
+var multiplayer_data : Dictionary = {
+	"ready_count": 0
+}
 
 
 func _ready() -> void:
@@ -93,6 +97,7 @@ func add_player(id: int = 1):
 	var player = player_scene.instantiate()
 	player.name = str(id)
 	call_deferred("add_child", player)
+	player_count += 1
 
 func remove_player(id: int):
 	if !self.has_node(str(id)):
@@ -109,3 +114,26 @@ func _on_steam_check_timeout() -> void:
 	Steamworks.initialize_steam()
 	await get_tree().create_timer(0.1).timeout
 	steam_check()
+
+
+## Ready Up Code
+func _on_ready_up_toggled(toggled_on: bool) -> void:
+	if toggled_on == true: data_modify.rpc("ready_count", multiplayer_data["ready_count"] + 1)
+	else: data_modify.rpc("ready_count", multiplayer_data["ready_count"] - 1)
+
+
+@rpc("any_peer", "call_local", "reliable")
+func data_modify(data, value):
+	multiplayer_data[data] = value
+
+
+func _on_start_timeout() -> void:
+	if player_count > 0:
+		if multiplayer_data["ready_count"] == player_count:
+			print("STARTING GAME")
+			KingHappiness.show()
+			$Start.stop()
+			
+			var start = level.instantiate()
+			add_child(start)
+			$Lobby.queue_free()

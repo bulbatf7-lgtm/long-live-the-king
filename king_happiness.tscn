@@ -1,38 +1,69 @@
 [gd_scene format=3 uid="uid://c37kwewvv4xg4"]
 
+[ext_resource type="Script" uid="uid://dakogd3esbwgl" path="res://king_happiness.gd" id="1_74s8t"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vr8op"]
 bg_color = Color(0.14, 0.050400004, 0.050400004, 1)
+skew = Vector2(0.5, 0)
 border_width_left = 8
 border_width_top = 8
 border_width_right = 8
 border_width_bottom = 8
 border_color = Color(0, 0, 0, 1)
-border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 1
+anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_74s8t"]
-bg_color = Color(0.25650004, 0.57, 0, 1)
+bg_color = Color(0.1625, 0.65, 0, 1)
+skew = Vector2(0.5, 0)
 border_width_left = 8
 border_width_top = 8
 border_width_bottom = 8
 border_color = Color(0, 0, 0, 1)
-border_blend = true
+corner_radius_top_left = 8
+corner_radius_bottom_left = 8
+corner_detail = 1
+anti_aliasing = false
 
-[node name="KingHappiness" type="Control" unique_id=177441882]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5r3yv"]
+bg_color = Color(0.1625, 0.65, 0, 1)
+skew = Vector2(0.5, 0)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 1
+anti_aliasing = false
 
-[node name="TextureProgressBar" type="ProgressBar" parent="." unique_id=1137983754]
-layout_mode = 0
+[node name="KingHappiness" type="CanvasLayer" unique_id=1655065544]
+visible = false
+script = ExtResource("1_74s8t")
+
+[node name="Bar" type="ProgressBar" parent="." unique_id=1137983754]
 offset_left = 320.0
 offset_right = 952.0
 offset_bottom = 64.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 8
 theme_override_styles/background = SubResource("StyleBoxFlat_vr8op")
 theme_override_styles/fill = SubResource("StyleBoxFlat_74s8t")
-value = 64.77
+value = 50.0
+rounded = true
+show_percentage = false
+
+[node name="BarCompleted" type="ProgressBar" parent="." unique_id=1053658700]
+offset_left = 320.0
+offset_right = 952.0
+offset_bottom = 64.0
+theme_override_styles/background = SubResource("StyleBoxFlat_vr8op")
+theme_override_styles/fill = SubResource("StyleBoxFlat_5r3yv")
+value = 100.0
+rounded = true
 show_percentage = false
