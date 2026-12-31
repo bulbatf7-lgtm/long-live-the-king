@@ -25,6 +25,8 @@ func steam_check():
 		
 		Steam.getPlayerAvatar()
 		Steam.avatar_loaded.connect(_on_loaded_avatar)
+		$SteamCheck.stop()
+		$TitleScreen/SteamDisabled.hide()
 
 @warning_ignore("unused_parameter")
 func _on_loaded_avatar(user_id: int, avatar_size: int, avatar_buffer: PackedByteArray):
@@ -59,6 +61,8 @@ func on_lobby_created(result: int, lobby_id: int):
 		add_player()
 		
 		print(lobby_id)
+		$TitleScreen.hide()
+		$UI.show()
 
 @warning_ignore("shadowed_variable")
 
@@ -75,6 +79,7 @@ func on_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response: 
 	peer.create_client(Steam.getLobbyOwner(lobby_id))
 	peer.server_relay = true
 	multiplayer.multiplayer_peer = peer
+	$TitleScreen.hide()
 
 @warning_ignore("shadowed_variable")
 func _on_lobby_join_requested(lobby_id: int, friend_id: int) -> void:
@@ -95,15 +100,12 @@ func remove_player(id: int):
 	
 	self.get_node(str(id)).queue_free()
 
-
-func _on_check_invite_timeout() -> void:
-	return
-	#if invite_lobby_id > 0:
-	#	Steam.joinLobby(invite_lobby_id)
-	#	invite_lobby_id = 0 # Make sure to reset this lobby ID
-	#$CheckInvite.queue_free()
-
-
 func _on_copy_pressed() -> void:
 	var text_to_copy = str(lobby_id)
 	DisplayServer.clipboard_set(text_to_copy)
+
+
+func _on_steam_check_timeout() -> void:
+	Steamworks.initialize_steam()
+	await get_tree().create_timer(0.1).timeout
+	steam_check()

@@ -1,17 +1,36 @@
 [gd_scene format=3 uid="uid://b3m0twebsugxd"]
 
 [ext_resource type="Script" uid="uid://dk6fnrxxspka3" path="res://game.gd" id="1_80nbo"]
+[ext_resource type="Texture2D" uid="uid://bpginutfvaulk" path="res://titlecard.png" id="2_e2o6t"]
+[ext_resource type="Texture2D" uid="uid://rrrgqew1hvm6" path="res://steam_enabled.png" id="2_fc0e3"]
+[ext_resource type="Texture2D" uid="uid://c75pkpyt0202r" path="res://steam_disabled.png" id="3_7jktm"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_80nbo"]
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_80nbo"]
 data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
 
-[node name="game" type="Node3D" unique_id=772804647]
+[sub_resource type="AtlasTexture" id="AtlasTexture_vef74"]
+atlas = ExtResource("2_e2o6t")
+region = Rect2(8, 0, 160, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hve3p"]
+atlas = ExtResource("2_e2o6t")
+region = Rect2(16, 64, 128, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mfdv2"]
+atlas = ExtResource("2_e2o6t")
+region = Rect2(5, 132, 150, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iotsf"]
+atlas = ExtResource("2_e2o6t")
+region = Rect2(10, 193, 146, 63)
+
+[node name="Game" type="Node3D" unique_id=772804647]
 script = ExtResource("1_80nbo")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2097095700]
-transform = Transform3D(9.08, 0, 0, 0, 1, 0, 0, 0, 9.005, 0, -2, 0)
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 10, 0, -5, 0)
 mesh = SubResource("BoxMesh_80nbo")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=1649543997]
@@ -19,7 +38,8 @@ mesh = SubResource("BoxMesh_80nbo")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=1961510144]
 shape = SubResource("ConcavePolygonShape3D_80nbo")
 
-[node name="CheckInvite" type="Timer" parent="." unique_id=1448281731]
+[node name="SteamCheck" type="Timer" parent="." unique_id=1448281731]
+wait_time = 0.2
 autostart = true
 ignore_time_scale = true
 
@@ -29,9 +49,19 @@ spawn_path = NodePath("..")
 
 [node name="TitleScreen" type="CanvasLayer" parent="." unique_id=6573568]
 
+[node name="SteamEnabled" type="Sprite2D" parent="TitleScreen" unique_id=256807112]
+position = Vector2(1208, 648)
+texture = ExtResource("2_fc0e3")
+
+[node name="SteamDisabled" type="Sprite2D" parent="TitleScreen" unique_id=1856142208]
+position = Vector2(1208, 648)
+texture = ExtResource("3_7jktm")
+
 [node name="VBoxContainer" type="VBoxContainer" parent="TitleScreen" unique_id=750955081]
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 448.0
+offset_top = 384.0
+offset_right = 832.0
+offset_bottom = 485.0
 
 [node name="host" type="Button" parent="TitleScreen/VBoxContainer" unique_id=42521975]
 unique_name_in_owner = true
@@ -48,17 +78,49 @@ unique_name_in_owner = true
 layout_mode = 2
 placeholder_text = "Enter Code"
 
+[node name="Titlecard" type="GridContainer" parent="TitleScreen" unique_id=1803637575]
+offset_left = 480.0
+offset_top = 136.0
+offset_right = 832.0
+offset_bottom = 387.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(2, 2)
+theme_override_constants/h_separation = 30
+theme_override_constants/v_separation = 9
+columns = 2
+
+[node name="Long" type="TextureRect" parent="TitleScreen/Titlecard" unique_id=1276657961]
+layout_mode = 2
+offset_transform_enabled = true
+texture = SubResource("AtlasTexture_vef74")
+
+[node name="Live" type="TextureRect" parent="TitleScreen/Titlecard" unique_id=854554275]
+layout_mode = 2
+offset_transform_enabled = true
+texture = SubResource("AtlasTexture_hve3p")
+
+[node name="The" type="TextureRect" parent="TitleScreen/Titlecard" unique_id=14823611]
+layout_mode = 2
+offset_transform_enabled = true
+texture = SubResource("AtlasTexture_mfdv2")
+
+[node name="King" type="TextureRect" parent="TitleScreen/Titlecard" unique_id=540061958]
+layout_mode = 2
+offset_transform_enabled = true
+texture = SubResource("AtlasTexture_iotsf")
+
 [node name="UI" type="CanvasLayer" parent="." unique_id=1936414490]
+visible = false
 
 [node name="Copy" type="Button" parent="UI" unique_id=2193755]
-offset_left = 1231.775
-offset_right = 1278.7754
+offset_left = 1184.0
+offset_right = 1280.0
 offset_bottom = 31.0
-text = "Copy"
+text = "Copy Code"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1155746088]
 
-[connection signal="timeout" from="CheckInvite" to="." method="_on_check_invite_timeout"]
+[connection signal="timeout" from="SteamCheck" to="." method="_on_steam_check_timeout"]
 [connection signal="pressed" from="TitleScreen/VBoxContainer/host" to="." method="_on_host_pressed"]
 [connection signal="pressed" from="TitleScreen/VBoxContainer/join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="UI/Copy" to="." method="_on_copy_pressed"]

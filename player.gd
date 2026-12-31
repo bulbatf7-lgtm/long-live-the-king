@@ -20,6 +20,7 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	if !is_multiplayer_authority(): return
+	$player.hide()
 	
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	camera.make_current()
