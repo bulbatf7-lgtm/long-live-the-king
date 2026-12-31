@@ -129,7 +129,7 @@ func data_modify(data, value):
 
 
 
-@rpc("any_peer", "call_local", "reliable")
+@rpc("any_peer", "call_remote", "reliable")
 func start():
 		KingHappiness.show()
 		$Start.stop()
