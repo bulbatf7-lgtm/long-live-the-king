@@ -114,6 +114,7 @@ func _on_steam_check_timeout() -> void:
 	Steamworks.initialize_steam()
 	await get_tree().create_timer(0.1).timeout
 	steam_check()
+	$SteamCheck.stop()
 
 
 ## Ready Up Code

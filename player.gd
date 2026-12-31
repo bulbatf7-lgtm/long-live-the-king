@@ -68,7 +68,7 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, speed)
 	move_and_slide()
 
-@rpc("any_peer", "call_local", "reliable")
+@rpc("any_peer")
 func _on_damaged():
 	health -= 5
 	$UI/Health.value = health
