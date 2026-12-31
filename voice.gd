@@ -5,7 +5,7 @@ var current_sample_rate: int = SAMPLE_RATE
 var voice_playback: AudioStreamGeneratorPlayback = null
 var voice_stream_player: AudioStreamPlayer3D = null
 
-var is_open_mic: bool = false
+var is_open_mic: bool = true
 
 
 
@@ -29,13 +29,14 @@ func setup_stream() -> void:
 	
 	voice_playback = voice_stream_player.get_stream_playback()
 
+
 func _input(event: InputEvent) -> void:
-	if not is_multiplayer_authority():
-		return
+	if not is_multiplayer_authority(): return
 		
-	if event.is_action_pressed("voice_toggle"):
+	if event.is_action_pressed("voice_mute"):
 		is_open_mic = not is_open_mic
 		record_voice(is_open_mic)
+		$"../UI/MicMuted".visible = !is_open_mic
 	if event.is_action_pressed("voice_talk"):
 		record_voice(true)
 		$"../UI/Mic".show()
@@ -43,6 +44,8 @@ func _input(event: InputEvent) -> void:
 		if not is_open_mic:
 			record_voice(false)
 			$"../UI/Mic".hide()
+	
+
 
 func record_voice(is_recording: bool) -> void:
 	Steam.setInGameVoiceSpeaking(Steam.getSteamID(), is_recording)
