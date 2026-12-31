@@ -49,5 +49,10 @@ offset_right = 1272.0
 offset_bottom = 40.0
 alignment = 2
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1155746088]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=43948245]
+spawn_path = NodePath("..")
+
 [connection signal="pressed" from="title_screen/VBoxContainer/host" to="." method="_on_host_pressed"]
 [connection signal="pressed" from="title_screen/VBoxContainer/join" to="." method="_on_join_pressed"]
