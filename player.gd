@@ -1,4 +1,4 @@
-extends CharacterBody3D
+class_name Player extends CharacterBody3D
 
 
 ## Movement Related
@@ -12,6 +12,10 @@ var sensitivity : float = 0.0025
 @onready var camera = $Head/Camera3D
 
 var paused : bool = false
+
+## Combat
+var max_health : float = 20.0
+var health : float = 20.0
 
 
 

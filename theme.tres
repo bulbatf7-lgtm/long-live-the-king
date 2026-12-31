@@ -1,3 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://cac1dharekto0"]
 
+[ext_resource type="FontFile" uid="uid://bxkxdqkx8kxr6" path="res://Abaddon Light.ttf" id="1_e1x85"]
+
 [resource]
+default_font = ExtResource("1_e1x85")
+default_font_size = 32

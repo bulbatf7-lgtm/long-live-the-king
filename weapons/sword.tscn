@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://deqsr1bv60qra"]
+
+[ext_resource type="Script" uid="uid://2mvddsi5hb0b" path="res://weapons/sword.gd" id="1_iuva7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iuva7"]
+
+[node name="Sword" type="Area3D" unique_id=164096495]
+script = ExtResource("1_iuva7")
+metadata/_custom_type_script = "uid://imsijqftxkku"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1297891326]
+shape = SubResource("BoxShape3D_iuva7")

@@ -77,6 +77,7 @@ text = "Join Game"
 unique_name_in_owner = true
 layout_mode = 2
 placeholder_text = "Enter Code"
+alignment = 1
 
 [node name="Titlecard" type="GridContainer" parent="TitleScreen" unique_id=1803637575]
 offset_left = 480.0
@@ -113,9 +114,9 @@ texture = SubResource("AtlasTexture_iotsf")
 visible = false
 
 [node name="Copy" type="Button" parent="UI" unique_id=2193755]
-offset_left = 1184.0
+offset_left = 1128.0
 offset_right = 1280.0
-offset_bottom = 31.0
+offset_bottom = 44.0
 text = "Copy Code"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1155746088]

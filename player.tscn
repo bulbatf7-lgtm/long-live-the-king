@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://duq5qtwomx6xo" path="res://player.gd" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://btx47vrmrty21" path="res://voice.gd" id="2_onrkg"]
+[ext_resource type="PackedScene" uid="uid://deqsr1bv60qra" path="res://weapons/sword.tscn" id="3_2hs0m"]
 [ext_resource type="Texture2D" uid="uid://cjiuedg18t7sn" path="res://mic.png" id="3_i3pqv"]
 [ext_resource type="Texture2D" uid="uid://c1yi3wlmjuh45" path="res://mic_muted.png" id="4_hqtel"]
 [ext_resource type="PackedScene" uid="uid://u2rc05m3pa30" path="res://player.blend" id="5_sweqy"]
@@ -24,18 +25,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0021858, -1.1048813)
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1986201736]
 fov = 90.0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1273275734]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09753418, 0)
-shape = SubResource("CapsuleShape3D_4flbx")
+[node name="player" parent="." unique_id=109168607 instance=ExtResource("5_sweqy")]
 
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=769457454]
-replication_config = SubResource("SceneReplicationConfig_4flbx")
-visibility_update_mode = 1
+[node name="Weapons" type="Node3D" parent="." unique_id=1717034014]
+
+[node name="Sword" parent="Weapons" unique_id=164096495 instance=ExtResource("3_2hs0m")]
 
 [node name="Voice" type="Node3D" parent="." unique_id=1234055977]
 script = ExtResource("2_onrkg")
 
 [node name="VoicePlayer" type="AudioStreamPlayer3D" parent="Voice" unique_id=1782810930]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1273275734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09753418, 0)
+shape = SubResource("CapsuleShape3D_4flbx")
 
 [node name="UI" type="Control" parent="." unique_id=1982745166]
 layout_mode = 3
@@ -52,4 +55,6 @@ visible = false
 position = Vector2(63.195, 636.23)
 texture = ExtResource("4_hqtel")
 
-[node name="player" parent="." unique_id=109168607 instance=ExtResource("5_sweqy")]
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=769457454]
+replication_config = SubResource("SceneReplicationConfig_4flbx")
+visibility_update_mode = 1
