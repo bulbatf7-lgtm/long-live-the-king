@@ -1,0 +1,49 @@
+extends CharacterBody3D
+
+
+## Movement Related
+var input_direction : Vector2
+var speed : int = 10
+var jump_velocity : int = 5
+
+## Camera Related
+var sensitivity : float = 0.0025
+@onready var head = $Head
+@onready var camera = $Head/Camera3D
+
+
+
+func _ready() -> void:
+	if !is_multiplayer_authority(): return
+	
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	camera.make_current()
+
+
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		rotate_y(-event.relative.x * sensitivity * 0.4)
+		head.rotate_x(-event.relative.y * sensitivity * 0.4)
+		head.rotation.x = clampf(head.rotation.x, deg_to_rad(-65.0), deg_to_rad(65.0))
+
+
+
+func _physics_process(delta: float) -> void:
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+	
+	if Input.is_action_just_pressed("jump") and is_on_floor():
+		velocity.y = jump_velocity
+	
+	var input_dir := Input.get_vector("left", "right", "up", "down")
+	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	
+	if direction:
+		velocity.x = direction.x * speed
+		velocity.z = direction.z * speed
+	else:
+		velocity.x = move_toward(velocity.x, 0, speed)
+		velocity.z = move_toward(velocity.z, 0, speed)
+	move_and_slide()
