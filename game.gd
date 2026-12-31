@@ -98,7 +98,8 @@ func remove_player(id: int):
 
 
 func _on_check_invite_timeout() -> void:
-	if invite_lobby_id > 0:
-		Steam.joinLobby(invite_lobby_id)
-		invite_lobby_id = 0 # Make sure to reset this lobby ID
-	$CheckInvite.queue_free()
+	return
+	#if invite_lobby_id > 0:
+	#	Steam.joinLobby(invite_lobby_id)
+	#	invite_lobby_id = 0 # Make sure to reset this lobby ID
+	#$CheckInvite.queue_free()
