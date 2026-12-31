@@ -36,6 +36,7 @@ fov = 90.0
 [node name="Weapons" type="Node3D" parent="." unique_id=1717034014]
 
 [node name="Sword" parent="Weapons" unique_id=164096495 instance=ExtResource("3_2hs0m")]
+damage = 1.0
 
 [node name="Voice" type="Node3D" parent="." unique_id=1234055977]
 script = ExtResource("2_onrkg")
