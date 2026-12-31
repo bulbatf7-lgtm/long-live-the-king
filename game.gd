@@ -58,7 +58,6 @@ func on_lobby_created(result: int, lobby_id: int):
 		multiplayer.peer_disconnected.connect(remove_player)
 		add_player()
 		
-		%join_code.text = "Join Code: " + str(lobby_id)
 		print(lobby_id)
 
 @warning_ignore("shadowed_variable")
@@ -103,3 +102,8 @@ func _on_check_invite_timeout() -> void:
 	#	Steam.joinLobby(invite_lobby_id)
 	#	invite_lobby_id = 0 # Make sure to reset this lobby ID
 	#$CheckInvite.queue_free()
+
+
+func _on_copy_pressed() -> void:
+	var text_to_copy = str(lobby_id)
+	DisplayServer.clipboard_set(text_to_copy)
