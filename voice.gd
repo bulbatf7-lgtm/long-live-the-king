@@ -38,9 +38,11 @@ func _input(event: InputEvent) -> void:
 		record_voice(is_open_mic)
 	if event.is_action_pressed("voice_talk"):
 		record_voice(true)
+		$"../UI/Mic".show()
 	if event.is_action_released("voice_talk"):
 		if not is_open_mic:
 			record_voice(false)
+			$"../UI/Mic".hide()
 
 func record_voice(is_recording: bool) -> void:
 	Steam.setInGameVoiceSpeaking(Steam.getSteamID(), is_recording)
