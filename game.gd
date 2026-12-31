@@ -58,7 +58,7 @@ func on_lobby_created(result: int, lobby_id: int):
 		multiplayer.peer_disconnected.connect(remove_player)
 		add_player()
 		
-		$ui/join_code.text = "Join Code: " + str(lobby_id)
+		%join_code.text = "Join Code: " + str(lobby_id)
 		print(lobby_id)
 
 @warning_ignore("shadowed_variable")
