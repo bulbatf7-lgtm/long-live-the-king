@@ -25,6 +25,8 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	if !is_multiplayer_authority(): return
 	$player.hide()
+	$UI/Health.max_value = max_health
+
 	
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	camera.make_current()
@@ -66,3 +68,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, speed)
 		velocity.z = move_toward(velocity.z, 0, speed)
 	move_and_slide()
+
+func _on_damaged():
+	health -= 5
+	$UI/Health.value = health
