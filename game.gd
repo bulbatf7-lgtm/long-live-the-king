@@ -11,6 +11,7 @@ var steam_setup : bool = false
 
 func _ready() -> void:
 	Steamworks.initialize_steam()
+	await get_tree().create_timer(0.1).timeout
 	steam_check()
 
 
@@ -78,8 +79,8 @@ func on_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response: 
 
 @warning_ignore("shadowed_variable")
 func _on_lobby_join_requested(lobby_id: int, friend_id: int) -> void:
-	#var friend_joining: String = Steam.getFriendPersonaName(friend_id)
-	#print("Joining lobby with..." % friend_joining)
+	var friend_joining: String = Steam.getFriendPersonaName(friend_id)
+	print("Joining lobby with..." % friend_joining)
 	
 	Steam.joinLobby(lobby_id)
 	invite_lobby_id = lobby_id
