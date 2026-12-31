@@ -3,13 +3,15 @@ extends CharacterBody3D
 
 ## Movement Related
 var input_direction : Vector2
-var speed : int = 10
-var jump_velocity : int = 5
+var speed : int = 5
+var jump_velocity : int = 4
 
 ## Camera Related
 var sensitivity : float = 0.0025
 @onready var head = $Head
 @onready var camera = $Head/Camera3D
+
+var paused : bool = false
 
 
 
@@ -23,10 +25,15 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion:
+	if event is InputEventMouseMotion and paused == false:
 		rotate_y(-event.relative.x * sensitivity * 0.4)
 		head.rotate_x(-event.relative.y * sensitivity * 0.4)
 		head.rotation.x = clampf(head.rotation.x, deg_to_rad(-65.0), deg_to_rad(65.0))
+	
+	if Input.is_action_just_pressed("pause"): 
+		paused = !paused
+		if paused == true: Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		else: Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 
