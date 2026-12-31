@@ -32,3 +32,6 @@ visibility_update_mode = 1
 
 [node name="Voice" type="Node3D" parent="." unique_id=1234055977]
 script = ExtResource("2_onrkg")
+
+[node name="VoicePlayer" type="AudioStreamPlayer3D" parent="Voice" unique_id=1782810930]
+bus = &"Voice"
