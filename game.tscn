@@ -19,34 +19,38 @@ mesh = SubResource("BoxMesh_80nbo")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=1961510144]
 shape = SubResource("ConcavePolygonShape3D_80nbo")
 
+[node name="CheckInvite" type="Timer" parent="." unique_id=1448281731]
+autostart = true
+ignore_time_scale = true
+
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=43948245]
 _spawnable_scenes = PackedStringArray("uid://crojqk2bffl1l")
 spawn_path = NodePath("..")
 
-[node name="title_screen" type="CanvasLayer" parent="." unique_id=6573568]
+[node name="TitleScreen" type="CanvasLayer" parent="." unique_id=6573568]
 
-[node name="VBoxContainer" type="VBoxContainer" parent="title_screen" unique_id=750955081]
+[node name="VBoxContainer" type="VBoxContainer" parent="TitleScreen" unique_id=750955081]
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="host" type="Button" parent="title_screen/VBoxContainer" unique_id=42521975]
+[node name="host" type="Button" parent="TitleScreen/VBoxContainer" unique_id=42521975]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Host Game"
 
-[node name="join" type="Button" parent="title_screen/VBoxContainer" unique_id=923774974]
+[node name="join" type="Button" parent="TitleScreen/VBoxContainer" unique_id=923774974]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Join Game"
 
-[node name="code" type="LineEdit" parent="title_screen/VBoxContainer" unique_id=1033462971]
+[node name="code" type="LineEdit" parent="TitleScreen/VBoxContainer" unique_id=1033462971]
 unique_name_in_owner = true
 layout_mode = 2
 placeholder_text = "Enter Code"
 
-[node name="ui" type="CanvasLayer" parent="." unique_id=1936414490]
+[node name="UI" type="CanvasLayer" parent="." unique_id=1936414490]
 
-[node name="join_code" type="LineEdit" parent="ui" unique_id=1092391869]
+[node name="join_code" type="LineEdit" parent="UI" unique_id=1092391869]
 offset_left = 664.0
 offset_top = 8.0
 offset_right = 1272.0
@@ -55,5 +59,6 @@ alignment = 2
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1155746088]
 
-[connection signal="pressed" from="title_screen/VBoxContainer/host" to="." method="_on_host_pressed"]
-[connection signal="pressed" from="title_screen/VBoxContainer/join" to="." method="_on_join_pressed"]
+[connection signal="timeout" from="CheckInvite" to="." method="_on_check_invite_timeout"]
+[connection signal="pressed" from="TitleScreen/VBoxContainer/host" to="." method="_on_host_pressed"]
+[connection signal="pressed" from="TitleScreen/VBoxContainer/join" to="." method="_on_join_pressed"]

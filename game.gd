@@ -15,17 +15,13 @@ func _ready() -> void:
 
 
 
+
 func steam_check():
 	if Steamworks.steam_enabled == true:
 		Steam.initRelayNetworkAccess()
 		Steam.lobby_created.connect(on_lobby_created)
 		Steam.lobby_joined.connect(on_lobby_joined)
 		Steam.join_requested.connect(_on_lobby_join_requested)
-		
-		if invite_lobby_id > 0:
-			Steam.joinLobby(invite_lobby_id)
-			invite_lobby_id = 0 # Make sure to reset this lobby ID
-			
 		
 		Steam.getPlayerAvatar()
 		Steam.avatar_loaded.connect(_on_loaded_avatar)
@@ -40,7 +36,7 @@ func _on_loaded_avatar(user_id: int, avatar_size: int, avatar_buffer: PackedByte
 	#%avatar.set_texture(avatar_texture)
 
 func _on_host_pressed() -> void:
-	Steam.createLobby(Steam.LOBBY_TYPE_FRIENDS_ONLY, 3)
+	Steam.createLobby(Steam.LOBBY_TYPE_FRIENDS_ONLY, 0)
 
 func _on_join_pressed() -> void:
 	lobby_id = %code.text.to_int()
@@ -99,3 +95,10 @@ func remove_player(id: int):
 		return
 	
 	self.get_node(str(id)).queue_free()
+
+
+func _on_check_invite_timeout() -> void:
+	if invite_lobby_id > 0:
+		Steam.joinLobby(invite_lobby_id)
+		invite_lobby_id = 0 # Make sure to reset this lobby ID
+	$CheckInvite.queue_free()

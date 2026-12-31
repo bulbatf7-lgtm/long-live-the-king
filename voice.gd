@@ -17,7 +17,6 @@ func _ready() -> void:
 
 func setup_stream() -> void:
 	voice_stream_player = $VoicePlayer
-	add_child(voice_stream_player)
 	
 	voice_stream_player.unit_size = 5.0
 	voice_stream_player.max_distance = 30.0
