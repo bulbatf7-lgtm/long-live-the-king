@@ -28,6 +28,8 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if !is_multiplayer_authority(): return
+	
 	if event is InputEventMouseMotion and paused == false:
 		rotate_y(-event.relative.x * sensitivity * 0.4)
 		head.rotate_x(-event.relative.y * sensitivity * 0.4)
@@ -41,6 +43,8 @@ func _input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if !is_multiplayer_authority(): return
+	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	

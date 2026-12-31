@@ -52,6 +52,7 @@ alignment = 2
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1155746088]
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=43948245]
+_spawnable_scenes = PackedStringArray("uid://crojqk2bffl1l")
 spawn_path = NodePath("..")
 
 [connection signal="pressed" from="title_screen/VBoxContainer/host" to="." method="_on_host_pressed"]

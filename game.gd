@@ -11,8 +11,9 @@ var steam_setup : bool = false
 
 func _ready() -> void:
 	Steamworks.initialize_steam()
-	await get_tree().create_timer(0.1).timeout
 	steam_check()
+
+
 
 func steam_check():
 	if Steamworks.steam_enabled == true:
@@ -44,6 +45,7 @@ func _on_host_pressed() -> void:
 func _on_join_pressed() -> void:
 	lobby_id = %code.text.to_int()
 	Steam.joinLobby(lobby_id)
+
 
 @warning_ignore("shadowed_variable")
 func on_lobby_created(result: int, lobby_id: int):
