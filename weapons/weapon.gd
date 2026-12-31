@@ -10,6 +10,6 @@ func _ready() -> void:
 
 func hit(body):
 	if body is Player:
-		pass
+		body._on_damage()
 	#elif body is Enemy:
 	#	pass
