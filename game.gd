@@ -36,7 +36,7 @@ func _on_loaded_avatar(user_id: int, avatar_size: int, avatar_buffer: PackedByte
 	#%avatar.set_texture(avatar_texture)
 
 func _on_host_pressed() -> void:
-	Steam.createLobby(Steam.LOBBY_TYPE_FRIENDS_ONLY, 0)
+	Steam.createLobby(Steam.LOBBY_TYPE_FRIENDS_ONLY, 20)
 
 func _on_join_pressed() -> void:
 	lobby_id = %code.text.to_int()
