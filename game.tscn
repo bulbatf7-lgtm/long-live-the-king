@@ -10,8 +10,8 @@
 [sub_resource type="BoxMesh" id="BoxMesh_80nbo"]
 size = Vector3(5, 1, 5)
 
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_80nbo"]
-data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ryrav"]
+data = PackedVector3Array(-2.5, 0.5, 2.5, 2.5, 0.5, 2.5, -2.5, -0.5, 2.5, 2.5, 0.5, 2.5, 2.5, -0.5, 2.5, -2.5, -0.5, 2.5, 2.5, 0.5, -2.5, -2.5, 0.5, -2.5, 2.5, -0.5, -2.5, -2.5, 0.5, -2.5, -2.5, -0.5, -2.5, 2.5, -0.5, -2.5, 2.5, 0.5, 2.5, 2.5, 0.5, -2.5, 2.5, -0.5, 2.5, 2.5, 0.5, -2.5, 2.5, -0.5, -2.5, 2.5, -0.5, 2.5, -2.5, 0.5, -2.5, -2.5, 0.5, 2.5, -2.5, -0.5, -2.5, -2.5, 0.5, 2.5, -2.5, -0.5, 2.5, -2.5, -0.5, -2.5, 2.5, 0.5, 2.5, -2.5, 0.5, 2.5, 2.5, 0.5, -2.5, -2.5, 0.5, 2.5, -2.5, 0.5, -2.5, 2.5, 0.5, -2.5, -2.5, -0.5, 2.5, 2.5, -0.5, 2.5, -2.5, -0.5, -2.5, 2.5, -0.5, 2.5, 2.5, -0.5, -2.5, -2.5, -0.5, -2.5)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vef74"]
 atlas = ExtResource("2_e2o6t")
@@ -58,10 +58,10 @@ script = ExtResource("1_80nbo")
 transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 10, 0, -5, 0)
 mesh = SubResource("BoxMesh_80nbo")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Lobby/MeshInstance3D" unique_id=1649543997]
+[node name="StaticBody3D" type="StaticBody3D" parent="Lobby/MeshInstance3D" unique_id=470179886]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Lobby/MeshInstance3D/StaticBody3D" unique_id=1961510144]
-shape = SubResource("ConcavePolygonShape3D_80nbo")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Lobby/MeshInstance3D/StaticBody3D" unique_id=1362299541]
+shape = SubResource("ConcavePolygonShape3D_ryrav")
 
 [node name="SteamCheck" type="Timer" parent="." unique_id=1448281731]
 wait_time = 0.2
