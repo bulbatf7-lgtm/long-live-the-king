@@ -127,13 +127,19 @@ func data_modify(data, value):
 	multiplayer_data[data] = value
 
 
+
+@rpc("any_peer", "call_local", "reliable")
+func start():
+		KingHappiness.show()
+		$Start.stop()
+		
+		var start_level = level.instantiate()
+		add_child(start_level)
+		$Lobby.queue_free()
+
+
 func _on_start_timeout() -> void:
 	if player_count > 0:
 		if multiplayer_data["ready_count"] == player_count:
 			print("STARTING GAME")
-			KingHappiness.show()
-			$Start.stop()
-			
-			var start = level.instantiate()
-			add_child(start)
-			$Lobby.queue_free()
+			start.rpc()

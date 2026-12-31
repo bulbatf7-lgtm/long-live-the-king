@@ -27,5 +27,5 @@ func remove_happiness(happiness_loss):
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("jump"):
 		add_happiness.rpc(10)
-	elif Input.is_action_just_pressed("attack"):
+	elif Input.is_action_just_pressed("pause"):
 		remove_happiness.rpc(10)
