@@ -13,7 +13,7 @@ var steam_setup : bool = false
 func _ready() -> void:
 	steam_check()
 	
-	add_player()
+	#add_player()
 	
 	await get_tree().create_timer(0.1).timeout
 	for player in get_tree().get_nodes_in_group("player"):
@@ -66,7 +66,7 @@ func on_lobby_created(result: int, lobby_id: int):
 		multiplayer.peer_disconnected.connect(remove_player)
 		add_player()
 		
-		%host_code.text = "Join Code: " + str(lobby_id)
+		$ui/join_code.text = "Join Code: " + str(lobby_id)
 		print(lobby_id)
 
 @warning_ignore("shadowed_variable")
@@ -77,7 +77,6 @@ func on_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response: 
 	
 	var id = Steam.getLobbyOwner(lobby_id)
 	if id == Steam.getSteamID():
-		%join_multiplayer.hide()
 		return
 	
 	self.lobby_id = lobby_id
@@ -85,8 +84,6 @@ func on_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response: 
 	peer.create_client(Steam.getLobbyOwner(lobby_id))
 	peer.server_relay = true
 	multiplayer.multiplayer_peer = peer
-	
-	%ui.hide()
 
 @warning_ignore("shadowed_variable")
 func _on_lobby_join_requested(lobby_id: int, friend_id: int) -> void:
@@ -95,10 +92,6 @@ func _on_lobby_join_requested(lobby_id: int, friend_id: int) -> void:
 	
 	Steam.joinLobby(lobby_id)
 	invite_lobby_id = lobby_id
-	
-	%character_select.show()
-	$"../loading2".start()
-	%ui.hide()
 
 func add_player(id: int = 1):
 	var player = player_scene.instantiate()
