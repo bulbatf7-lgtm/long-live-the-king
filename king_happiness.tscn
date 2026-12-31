@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://c37kwewvv4xg4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vr8op"]
+bg_color = Color(0.14, 0.050400004, 0.050400004, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_74s8t"]
+bg_color = Color(0.25650004, 0.57, 0, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_bottom = 8
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+
+[node name="KingHappiness" type="Control" unique_id=177441882]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureProgressBar" type="ProgressBar" parent="." unique_id=1137983754]
+layout_mode = 0
+offset_left = 320.0
+offset_right = 952.0
+offset_bottom = 64.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_styles/background = SubResource("StyleBoxFlat_vr8op")
+theme_override_styles/fill = SubResource("StyleBoxFlat_74s8t")
+value = 64.77
+show_percentage = false
