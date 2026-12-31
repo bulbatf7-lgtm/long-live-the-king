@@ -30,6 +30,7 @@ region = Rect2(10, 193, 146, 63)
 
 [sub_resource type="InputEventKey" id="InputEventKey_ryrav"]
 device = -1
+pressed = true
 keycode = 4194309
 
 [sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_eow3j"]
