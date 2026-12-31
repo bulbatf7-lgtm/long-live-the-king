@@ -19,6 +19,10 @@ mesh = SubResource("BoxMesh_80nbo")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=1961510144]
 shape = SubResource("ConcavePolygonShape3D_80nbo")
 
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=43948245]
+_spawnable_scenes = PackedStringArray("uid://crojqk2bffl1l")
+spawn_path = NodePath("..")
+
 [node name="title_screen" type="CanvasLayer" parent="." unique_id=6573568]
 
 [node name="VBoxContainer" type="VBoxContainer" parent="title_screen" unique_id=750955081]
@@ -50,10 +54,6 @@ offset_bottom = 40.0
 alignment = 2
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1155746088]
-
-[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=43948245]
-_spawnable_scenes = PackedStringArray("uid://crojqk2bffl1l")
-spawn_path = NodePath("..")
 
 [connection signal="pressed" from="title_screen/VBoxContainer/host" to="." method="_on_host_pressed"]
 [connection signal="pressed" from="title_screen/VBoxContainer/join" to="." method="_on_join_pressed"]
