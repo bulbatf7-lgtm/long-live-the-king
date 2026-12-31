@@ -68,7 +68,7 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, speed)
 	
 	move_and_slide()
-	if is_multiplayer_authority(): $UI/Health.value = health
+	$UI/Health.value = health
 
 
 
