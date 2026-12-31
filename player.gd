@@ -66,9 +66,12 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed)
 		velocity.z = move_toward(velocity.z, 0, speed)
+	
 	move_and_slide()
+	if is_multiplayer_authority(): $UI/Health.value = health
+
+
 
 @rpc("any_peer", "call_remote", "reliable")
 func _on_damaged():
 	health -= 5
-	if is_multiplayer_authority(): $UI/Health.value = health

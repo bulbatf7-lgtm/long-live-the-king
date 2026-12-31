@@ -96,6 +96,8 @@ func _on_lobby_join_requested(lobby_id: int, friend_id: int) -> void:
 func add_player(id: int = 1):
 	var player = player_scene.instantiate()
 	player.name = str(id)
+	player.global_position = Vector3(0, 0, 0)
+	
 	call_deferred("add_child", player)
 	player_count += 1
 
