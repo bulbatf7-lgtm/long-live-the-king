@@ -94,18 +94,23 @@ offset_bottom = 485.0
 [node name="host" type="Button" parent="TitleScreen/VBoxContainer" unique_id=42521975]
 unique_name_in_owner = true
 layout_mode = 2
+focus_neighbor_bottom = NodePath("../join")
 text = "Host Game"
 
 [node name="join" type="Button" parent="TitleScreen/VBoxContainer" unique_id=923774974]
 unique_name_in_owner = true
 layout_mode = 2
+focus_neighbor_top = NodePath("../host")
+focus_neighbor_bottom = NodePath("../code")
 text = "Join Game"
 
 [node name="code" type="LineEdit" parent="TitleScreen/VBoxContainer" unique_id=1033462971]
 unique_name_in_owner = true
 layout_mode = 2
+focus_neighbor_top = NodePath("../join")
 placeholder_text = "Enter Code"
 alignment = 1
+virtual_keyboard_type = 1
 
 [node name="Titlecard" type="GridContainer" parent="TitleScreen" unique_id=1803637575]
 offset_left = 480.0
@@ -139,6 +144,7 @@ offset_transform_enabled = true
 texture = SubResource("AtlasTexture_iotsf")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1936414490]
+visible = false
 
 [node name="Copy" type="Button" parent="UI" unique_id=2193755]
 offset_left = 1128.0
