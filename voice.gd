@@ -30,6 +30,7 @@ func setup_stream() -> void:
 	voice_playback = voice_stream_player.get_stream_playback()
 
 
+
 func _input(event: InputEvent) -> void:
 	if not is_multiplayer_authority(): return
 		
@@ -37,6 +38,8 @@ func _input(event: InputEvent) -> void:
 		is_open_mic = not is_open_mic
 		record_voice(is_open_mic)
 		$"../UI/MicMuted".visible = !is_open_mic
+	
+	if $"../UI/MicMuted".visible == true: return
 	if event.is_action_pressed("voice_talk"):
 		record_voice(true)
 		$"../UI/Mic".show()
@@ -44,7 +47,7 @@ func _input(event: InputEvent) -> void:
 		if not is_open_mic:
 			record_voice(false)
 			$"../UI/Mic".hide()
-	
+
 
 
 func record_voice(is_recording: bool) -> void:
