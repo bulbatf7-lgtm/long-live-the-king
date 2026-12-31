@@ -15,10 +15,10 @@ func _ready() -> void:
 	
 	#add_player()
 	
-	await get_tree().create_timer(0.1).timeout
-	for player in get_tree().get_nodes_in_group("player"):
-		if player.is_multiplayer_authority():
-			player_node = player
+	#await get_tree().create_timer(0.1).timeout
+	#for player in get_tree().get_nodes_in_group("player"):
+		#if player.is_multiplayer_authority():
+		#	player_node = player
 
 func steam_check():
 	if Steamworks.steam_enabled == true:
