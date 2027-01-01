@@ -98,7 +98,6 @@ func add_player(id: int = 1):
 	player.name = str(id)
 	call_deferred("add_child", player)
 	await get_tree().create_timer(0.1).timeout
-	player.position = Vector3(0, 5.0, 0)
 	
 	player_count += 1
 
