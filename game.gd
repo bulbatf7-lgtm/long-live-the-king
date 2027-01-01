@@ -97,8 +97,6 @@ func add_player(id: int = 1):
 	var player = player_scene.instantiate()
 	player.name = str(id)
 	call_deferred("add_child", player)
-	await get_tree().create_timer(0.1).timeout
-	
 	player_count += 1
 
 func remove_player(id: int):
