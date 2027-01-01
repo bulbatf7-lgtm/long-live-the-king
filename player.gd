@@ -71,7 +71,6 @@ func _physics_process(delta: float) -> void:
 
 
 
-@rpc("any_peer", "call_remote", "reliable")
 func _on_damaged():
 	health -= 5
 	$UI/Health.value = health
